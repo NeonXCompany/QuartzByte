@@ -1,0 +1,29 @@
+// 19_qh_header.qua — Test .qh header include
+// v1.3 feature: include "header.qh"
+
+int main():
+    include "tests/programs/mathlib.qh"
+
+    // Test kuadrat: set input var, call, read result
+    var qin = 7
+    kuadrat()
+    // prints 49
+
+    // Test kubik
+    var kin = 3
+    kubik()
+    // prints 27
+
+    // Test rata_rata
+    var ra = 10
+    var rb = 20
+    rata_rata()
+    // prints 15
+
+    // Test faktorial
+    var fin = 5
+    faktorial()
+    // prints 120
+
+    print("=== Test 19 PASSED ===")
+end!

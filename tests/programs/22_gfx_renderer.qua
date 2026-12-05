@@ -1,0 +1,86 @@
+// Test 22: GFX Renderer Bridge — gfx_load, gfx_detect, gfx_call, gfx_pass, gfx_sync
+// v1.2 feature: C++ renderer bridge via integrated_graphic/ folder
+
+int main():
+    print("=== GFX RENDERER BRIDGE TEST v1.2 ===")
+
+    // ---- 1. Detect available renderer ----
+    print("--- gfx_detect ---")
+    var detected = gfx_detect()
+    print(detected)
+    print("gfx_detect complete")
+
+    // ---- 2. Load specific renderer (opengl) ----
+    print("--- gfx_load opengl ---")
+    var ok_gl = gfx_load("opengl")
+    print(ok_gl)
+
+    // ---- 3. Load vulkan renderer ----
+    print("--- gfx_load vulkan ---")
+    var ok_vk = gfx_load("vulkan")
+    print(ok_vk)
+
+    // ---- 4. Auto-detect and load ----
+    print("--- gfx_load auto ---")
+    var ok_auto = gfx_load("auto")
+    print(ok_auto)
+
+    // ---- 5. gfx_call: call renderer functions ----
+    print("--- gfx_call ---")
+    gfx_call("glClear", 0x00004000)       // GL_COLOR_BUFFER_BIT
+    gfx_call("glEnable", 0x0BE2)          // GL_BLEND
+    gfx_call("vkCmdDraw", 36, 1, 0, 0)   // vulkan draw
+    gfx_call("glDrawArrays", 4, 0, 36)    // GL_TRIANGLES
+    gfx_call("glFinish")
+    print("gfx_call sequence done")
+
+    // ---- 6. gfx_pass: pass data to renderer ----
+    print("--- gfx_pass ---")
+    var vertex_data = [0.0, 0.5, 0.0, -0.5, -0.5, 0.0, 0.5, -0.5, 0.0]
+    gfx_pass("vertices", vertex_data)
+    var color_data  = [1.0, 0.0, 0.0, 1.0]
+    gfx_pass("clear_color", color_data)
+    gfx_pass("model_matrix", "identity")
+    gfx_pass("projection", "perspective", 45.0, 1.7777, 0.1, 1000.0)
+    print("gfx_pass done")
+
+    // ---- 7. gfx_sync: sync Quartz state with renderer ----
+    print("--- gfx_sync ---")
+    gfx_sync()
+    print("gfx_sync done")
+
+    // ---- 8. Full OpenGL triangle render simulation ----
+    print("--- Simulated OpenGL pipeline ---")
+    gfx_load("opengl")
+    gfx_call("glClearColor", 0.1, 0.1, 0.1, 1.0)
+    gfx_call("glClear", 0x00004000)
+    gfx_pass("vertices", [0.0, 0.5, 0.0, -0.5, -0.5, 0.0, 0.5, -0.5, 0.0])
+    gfx_call("glBindVertexArray", 1)
+    gfx_call("glDrawArrays", 4, 0, 3)
+    gfx_sync()
+    gfx_call("glSwapBuffers")
+    print("OpenGL triangle pipeline simulated")
+
+    // ---- 9. Full Vulkan pipeline simulation ----
+    print("--- Simulated Vulkan pipeline ---")
+    gfx_load("vulkan")
+    gfx_call("vkBeginCommandBuffer", 0)
+    gfx_call("vkCmdBeginRenderPass", 0)
+    gfx_pass("push_constants", [1.0, 0.0, 0.0, 1.0])
+    gfx_call("vkCmdBindPipeline", 0, 0)
+    gfx_call("vkCmdDraw", 3, 1, 0, 0)
+    gfx_call("vkCmdEndRenderPass")
+    gfx_call("vkEndCommandBuffer", 0)
+    gfx_call("vkQueueSubmit", 0, 1, 0)
+    gfx_sync()
+    print("Vulkan pipeline simulated")
+
+    // ---- 10. GFX bridge + HW fence combo ----
+    print("--- GFX + HW fence ---")
+    hw_fence_sy()
+    gfx_sync()
+    hw_fence_st()
+    gfx_call("glFinish")
+    print("GFX + HW fence combo done")
+
+    print("=== Test 22 PASSED ===")

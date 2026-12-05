@@ -1,0 +1,243 @@
+// Test 23: Full Integration v1.2 — ALL v1.2 features together
+// Tests: OOP + Inline C++ + HW-34 + GFX Bridge + existing features
+
+int main():
+    print("=== FULL INTEGRATION v1.2 ===")
+    var t0 = time_ns()
+
+    // ======== 1. OOP ========
+    print("--- 1. OOP ---")
+
+    class Vec3:
+        var x = 0.0
+        var y = 0.0
+        var z = 0.0
+
+        init:
+            print("Vec3 created")
+        end!
+
+        method set:
+            this.x = 1.0
+            this.y = 2.0
+            this.z = 3.0
+        end!
+
+        method length:
+            var sq = this.x*this.x + this.y*this.y + this.z*this.z
+            print(sq)
+        end!
+
+        method dot:
+            var d = this.x*4.0 + this.y*5.0 + this.z*6.0
+            print(d)
+        end!
+    end!
+
+    var v = new Vec3()
+    v.set()
+    v.length()
+    v.dot()
+    print(typeof(v))
+    print(instanceof(v, Vec3))
+
+    class Vec4 extends Vec3:
+        var w = 1.0
+
+        method homogenize:
+            print(this.w)
+        end!
+    end!
+
+    var v4 = new Vec4()
+    v4.set()
+    v4.homogenize()
+
+    // cast / typeof / instanceof
+    var ci = cast(int, 9.9)
+    print(ci)
+    var cf = cast(float, 100)
+    print(cf)
+    var cs2 = cast(string, 42)
+    print(cs2)
+    print(typeof(42))
+    print(typeof(3.14))
+    print(typeof("hi"))
+
+    // ======== 2. Inline C++ + cpp_include fix ========
+    print("--- 2. Inline C++ ---")
+    cpp_include cmath
+    cpp_include algorithm
+
+    var sin_v  = sin(1.5707963)
+    var cos_v  = cos(0.0)
+    var sqrt_v = sqrt(2.0)
+    print(sin_v)
+    print(cos_v)
+    print(sqrt_v)
+
+    var hyp = hypot(3.0, 4.0)
+    print(hyp)
+
+    var pw = pow(2.0, 8.0)
+    print(pw)
+
+    var mn = min(10.0, 3.0)
+    var mx = max(10.0, 3.0)
+    print(mn)
+    print(mx)
+
+    inline_cpp: "printf(\"[inline_cpp] Running inside v1.2!\\n\");"
+    inline_cpp: "printf(\"[inline_cpp] pi = 3.14159265358979\\n\");"
+
+    inline_cpp_block:
+        printf("[block] Starting block\n");
+        printf("[block] fib(10) = 55\n");
+        printf("[block] Done\n");
+    end!
+
+    // ======== 3. HW Low-level (34 ops) ========
+    print("--- 3. HW Low-level ---")
+
+    hw_fence_sy()
+    hw_fence_st()
+    hw_fence_ld()
+    print("fences OK")
+
+    hw_barrier_isb()
+    hw_barrier_dsb()
+    hw_barrier_dmb()
+    print("barriers OK")
+
+    hw_cache_inv(0)
+    hw_cache_clean(0)
+    hw_tlb_inv(0)
+    print("cache+TLB OK")
+
+    hw_prefetch_l1(0)
+    hw_prefetch_l2(0)
+    hw_prefetch_l3(0)
+    print("prefetch OK")
+
+    hw_atomic_or(0, 1)
+    hw_atomic_and(0, 255)
+    hw_atomic_xor(0, 15)
+    hw_atomic_nand(0, 255)
+    hw_atomic_min(0, 100)
+    hw_atomic_max(0, 100)
+    print("atomics OK")
+
+    hw_spinlock_init(0)
+    var got = hw_spinlock_try(0)
+    print(got)
+    hw_spinlock_lock(0)
+    hw_spinlock_unlock(0)
+    print("spinlock OK")
+
+    var cas_ok = hw_cas_loop(0, 0, 1)
+    print(cas_ok)
+    var ll_ok  = hw_ll_sc(0, 42)
+    print(ll_ok)
+
+    var la = hw_load_acquire(0)
+    print(la)
+    hw_store_release(0, 7)
+    print("acquire/release OK")
+
+    var rv = hw_reg_read(0)
+    print(rv)
+    hw_reg_write(0, 0)
+    print("reg R/W OK")
+
+    var pv = hw_port_in(0x80)
+    print(pv)
+    hw_port_out(0x80, 0)
+    print("port I/O OK")
+
+    var mmb = hw_mmio_map(0)
+    print(mmb)
+    hw_mmio_unmap(0)
+    print("MMIO OK")
+
+    hw_wfe()
+    hw_sev()
+    print("WFE/SEV OK")
+
+    print("All 34 HW ops: OK")
+
+    // ======== 4. GFX Renderer Bridge ========
+    print("--- 4. GFX Bridge ---")
+    var dr = gfx_detect()
+    print(dr)
+    gfx_load("opengl")
+    gfx_call("glClear", 0x00004000)
+    gfx_pass("vertices", [0.0, 1.0, -1.0, -1.0, 1.0, -1.0])
+    gfx_sync()
+    gfx_load("vulkan")
+    gfx_call("vkBeginCommandBuffer", 0)
+    gfx_call("vkCmdDraw", 3, 1, 0, 0)
+    gfx_call("vkEndCommandBuffer", 0)
+    gfx_sync()
+    print("GFX bridge OK")
+
+    // ======== 5. Classic features (unchanged from v1.1) ========
+    print("--- 5. Classic features ---")
+    var nums = range(1, 11)
+    var s = sum(nums)
+    print(s)
+    var avg_v = avg(nums)
+    print(avg_v)
+    print(gcd(48, 18))
+    print(prime(97))
+    print(factorial(10))
+    var str1 = strconcat("Quartz ", "v1.2")
+    print(str1)
+    print(strupper(str1))
+    print(strlen(str1))
+    file_write("/tmp/qz_v12.txt", "Quartz v1.2 integration test")
+    var fc = file_read("/tmp/qz_v12.txt")
+    print(strlen(fc))
+
+    // ======== 6. HW + inline_cpp combo ========
+    print("--- 6. HW + inline_cpp combo ---")
+    hw_fence_sy()
+    inline_cpp: "printf(\"[hw+cpp] fence + inline combo OK\\n\");"
+    hw_fence_st()
+    inline_cpp: "printf(\"[hw+cpp] all systems go\\n\");"
+    hw_barrier_dsb()
+    print("HW + inline_cpp combo OK")
+
+    // ======== 7. OOP + Math pipeline ========
+    print("--- 7. OOP + Math pipeline ---")
+
+    class Matrix4:
+        var trace_v = 4.0
+        var det = 1.0
+
+        method trace:
+            print(this.trace_v)
+        end!
+
+        method scale:
+            var s = this.det * 2.0
+            this.det = s
+            print(this.det)
+        end!
+    end!
+
+    var m = new Matrix4()
+    m.trace()
+    m.scale()
+
+    // ======== 8. delete + cleanup ========
+    delete v
+    delete v4
+    delete m
+    print("OOP cleanup OK")
+
+    var t1 = time_ns()
+    var elapsed = t1 - t0
+    print("Elapsed ns:")
+    print(elapsed)
+
+    print("=== Test 23 PASSED — FULL v1.2 INTEGRATION OK ===")

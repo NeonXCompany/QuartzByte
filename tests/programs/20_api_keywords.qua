@@ -1,0 +1,104 @@
+// Test 20: Quartz API — 10 keyword networking/backend
+// v1.3.1: api_get, api_post, api_put, api_delete,
+//         api_route, api_serve, api_json, api_header,
+//         api_response, api_middleware
+
+int main():
+
+    // ===== 1. api_json — serialize/parse JSON =====
+    // Serialize int
+    var j1 = api_json(42)
+    print(j1)                  // 42
+
+    // Serialize float
+    var j2 = api_json(3.14)
+    print(j2)                  // 3.14
+
+    // Serialize bool
+    var j3 = api_json(true)
+    print(j3)                  // true
+
+    // Serialize none
+    var j4 = api_json(none)
+    print(j4)                  // null
+
+    // Serialize string (passthrough)
+    var j5 = api_json("hello world")
+    print(j5)                  // hello world
+
+    // Serialize array
+    var arr = [1, 2, 3]
+    var j6 = api_json(arr)
+    print(j6)                  // [1,2,3]
+
+    print("api_json OK")
+
+    // ===== 2. api_header — set HTTP headers =====
+    var h1 = api_header("Authorization", "Bearer token123")
+    print(h1)                  // OK
+
+    var h2 = api_header("Content-Type", "application/json")
+    print(h2)                  // OK
+
+    var h3 = api_header("X-Request-ID", "req-001")
+    print(h3)                  // OK
+
+    print("api_header OK")
+
+    // ===== 3. api_response — build HTTP responses =====
+    var r1 = api_response(200, "{\"status\": \"ok\"}")
+    print(r1)                  // OK
+
+    var r2 = api_response(404, "{\"error\": \"not found\"}")
+    print(r2)                  // OK
+
+    var r3 = api_response(500, "{\"error\": \"internal server error\"}")
+    print(r3)                  // OK
+
+    print("api_response OK")
+
+    // ===== 4. api_route — register routes =====
+    var rt1 = api_route("GET", "/", "handle_home")
+    print(rt1)                 // OK
+
+    var rt2 = api_route("GET", "/health", "handle_health")
+    print(rt2)                 // OK
+
+    var rt3 = api_route("POST", "/data", "handle_data")
+    print(rt3)                 // OK
+
+    var rt4 = api_route("DELETE", "/data", "handle_delete")
+    print(rt4)                 // OK
+
+    print("api_route OK")
+
+    // ===== 5. api_middleware — register middleware =====
+    var mw1 = api_middleware("log_requests")
+    print(mw1)                 // OK
+
+    var mw2 = api_middleware("auth_check")
+    print(mw2)                 // OK
+
+    print("api_middleware OK")
+
+    // ===== 6. api_get — HTTP GET request =====
+    // Note: network may be unavailable in sandbox — test URL handling
+    var resp_get = api_get("http://httpbin.org/get")
+    // Print first 20 chars to avoid huge output
+    print("api_get called")
+
+    // ===== 7. api_post — HTTP POST request =====
+    var payload = api_json(42)
+    var resp_post = api_post("http://httpbin.org/post", "{\"value\": 42}")
+    print("api_post called")
+
+    // ===== 8. api_put — HTTP PUT request =====
+    var resp_put = api_put("http://httpbin.org/put", "{\"update\": true}")
+    print("api_put called")
+
+    // ===== 9. api_delete — HTTP DELETE request =====
+    var resp_del = api_delete("http://httpbin.org/delete")
+    print("api_delete called")
+
+    print("=== Test 20 PASSED ===")
+end!

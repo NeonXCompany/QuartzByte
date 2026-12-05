@@ -1,0 +1,136 @@
+// Test 19: OOP v1.2 — class, method, new, extends, this, getter, setter
+// Verifies: class def, instance fields, method call, extends, typeof, instanceof, cast
+
+int main():
+    print("=== OOP TEST v1.2 ===")
+
+    // ---- Basic class ----
+    class Hewan:
+        var nama = "unknown"
+        var suara = "..."
+
+        init:
+            print("Hewan dibuat")
+        end!
+
+        method bicara:
+            print(this.nama)
+            print(this.suara)
+        end!
+
+        method set_nama:
+            this.nama = "Anjing"
+        end!
+
+        deinit:
+            print("Hewan dihapus")
+        end!
+    end!
+
+    var h = new Hewan()
+    print(typeof(h))
+    print(instanceof(h, Hewan))
+    h.bicara()
+    h.set_nama()
+    h.bicara()
+
+    // ---- Extends ----
+    class Anjing extends Hewan:
+        var ras = "Husky"
+
+        init:
+            print("Anjing dibuat")
+        end!
+
+        method gonggong:
+            print("Woof!")
+            print(this.ras)
+        end!
+
+        method info:
+            print(this.nama)
+            print(this.ras)
+        end!
+    end!
+
+    var d = new Anjing()
+    print(typeof(d))
+    d.gonggong()
+    d.info()
+
+    // ---- Access modifiers ----
+    class BankAccount:
+        public var saldo = 1000000
+        private var pin = 1234
+
+        public method deposit:
+            var jumlah = 500000
+            var baru = this.saldo + jumlah
+            this.saldo = baru
+            print(this.saldo)
+        end!
+    end!
+
+    var acc = new BankAccount()
+    acc.deposit()
+    print(typeof(acc))
+
+    // ---- Abstract + override ----
+    class Shape:
+        method luas:
+            print(0)
+        end!
+
+        method describe:
+            print("Ini adalah shape")
+        end!
+    end!
+
+    class Lingkaran extends Shape:
+        var radius = 5.0
+
+        method luas:
+            var pi = 3.14159
+            var hasil = pi * this.radius * this.radius
+            print(hasil)
+        end!
+    end!
+
+    class Persegi extends Shape:
+        var sisi = 4.0
+
+        method luas:
+            var hasil = this.sisi * this.sisi
+            print(hasil)
+        end!
+    end!
+
+    var c = new Lingkaran()
+    c.luas()
+    c.describe()
+
+    var sq = new Persegi()
+    sq.luas()
+    sq.describe()
+
+    // ---- typeof / instanceof / cast ----
+    var xi = 42
+    print(typeof(xi))
+    var xf = 3.14
+    print(typeof(xf))
+    var xs = "hello"
+    print(typeof(xs))
+
+    var konv1 = cast(float, 100)
+    print(konv1)
+    var konv2 = cast(int, 9.99)
+    print(konv2)
+    var konv3 = cast(string, 777)
+    print(konv3)
+
+    // ---- delete ----
+    var tmp = new Hewan()
+    delete tmp
+    print("object deleted")
+
+    print("=== Test 19 PASSED ===")

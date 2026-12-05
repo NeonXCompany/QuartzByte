@@ -1,0 +1,103 @@
+// Test 21: CPP Keywords Full Test
+// cpp_include, inline_cpp, inline_cpp_block, cpp_call
+
+int main():
+
+    // ===== 1. cpp_include — include C++ standard headers =====
+    cpp_include cmath
+    cpp_include cstdio
+
+    print("cpp_include OK")
+
+    // ===== 2. cpp_call — call registered C++ functions =====
+    // Math functions via cpp_call (registered natively)
+    cpp_call(abs, -99)
+    print("cpp_call abs done")
+
+    // Math via cpp_call with return value
+    var val_sqrt = cpp_call(sqrt, 144.0)
+    print(val_sqrt)             // 12.0
+
+    var val_pow = cpp_call(pow, 2.0, 10.0)
+    print(val_pow)              // 1024.0
+
+    var val_floor = cpp_call(floor, 3.7)
+    print(val_floor)            // 3.0
+
+    var val_ceil = cpp_call(ceil, 3.2)
+    print(val_ceil)             // 4.0
+
+    var val_round = cpp_call(round, 2.5)
+    print(val_round)            // 3.0
+
+    var val_fabs = cpp_call(fabs, -7.5)
+    print(val_fabs)             // 7.5
+
+    var val_log = cpp_call(log, 2.718281828)
+    print(val_log)              // ~1.0
+
+    var val_exp = cpp_call(exp, 1.0)
+    print(val_exp)              // ~2.718
+
+    var val_sin = cpp_call(sin, 0.0)
+    print(val_sin)              // 0.0
+
+    var val_cos = cpp_call(cos, 0.0)
+    print(val_cos)              // 1.0
+
+    print("cpp_call OK")
+
+    // ===== 3. inline_cpp — single-line C++ snippet =====
+    inline_cpp: "printf(\"[inline_cpp] Hello from C++!\\n\");"
+    inline_cpp: "printf(\"[inline_cpp] 6 * 7 = %d\\n\", 6 * 7);"
+    inline_cpp: "printf(\"[inline_cpp] pi = %.5f\\n\", 3.14159265);"
+    inline_cpp: "printf(\"[inline_cpp] sizeof(long long) = %zu bytes\\n\", sizeof(long long));"
+    inline_cpp: "printf(\"[inline_cpp] 2^16 = %d\\n\", 1 << 16);"
+
+    print("inline_cpp OK")
+
+    // ===== 4. inline_cpp_block — multi-line C++ block =====
+    inline_cpp_block:
+        int fib_a = 0, fib_b = 1;
+        printf("[inline_cpp_block] Fibonacci: ");
+        for (int fi = 0; fi < 10; fi++) {
+            printf("%d ", fib_a);
+            int tmp = fib_a + fib_b;
+            fib_a = fib_b;
+            fib_b = tmp;
+        }
+        printf("\n");
+    end!
+
+    inline_cpp_block:
+        double pi = 3.14159265358979;
+        double area = pi * 5.0 * 5.0;
+        printf("[inline_cpp_block] Circle area r=5: %.4f\n", area);
+        printf("[inline_cpp_block] sin(pi/2) = %.6f\n", sin(pi / 2.0));
+        printf("[inline_cpp_block] log2(1024) = %.1f\n", log2(1024.0));
+    end!
+
+    inline_cpp_block:
+        // Bit manipulation
+        unsigned int mask = 0xDEADBEEF;
+        printf("[inline_cpp_block] mask = 0x%08X\n", mask);
+        printf("[inline_cpp_block] mask >> 4 = 0x%08X\n", mask >> 4);
+        printf("[inline_cpp_block] popcount = %d\n", __builtin_popcount(mask));
+        printf("[inline_cpp_block] clz = %d\n", __builtin_clz(mask));
+    end!
+
+    print("inline_cpp_block OK")
+
+    // ===== 5. Combined: cpp_include + cpp_call chain =====
+    cpp_include cmath
+    var chain_a = cpp_call(sin, 1.0)
+    var chain_b = cpp_call(cos, 1.0)
+    var chain_c = cpp_call(sqrt, 2.0)
+    // sin^2 + cos^2 should be ~1.0
+    var chain_sum = chain_a * chain_a + chain_b * chain_b
+    print(chain_sum)            // ~1.0
+
+    print("cpp combined OK")
+
+    print("=== Test 21 PASSED ===")
+end!

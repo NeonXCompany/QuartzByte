@@ -1,0 +1,60 @@
+// Test 04: All loop types — for, while, repeat, loop, break, continue
+
+int main():
+    // while loop
+    var i = 0
+    while i < 5:
+        print(i)
+        i = i + 1
+
+    print("--- for loop ---")
+
+    // for loop with range
+    var nums = range(1, 11)
+    var total = 0
+    for n in nums:
+        total = total + n
+
+    print(total)  // should be 55
+
+    print("--- repeat loop ---")
+
+    // repeat N times
+    var ctr = 0
+    repeat 10 times:
+        ctr = ctr + 1
+    print(ctr)  // should be 10
+
+    print("--- break ---")
+
+    // Loop with break
+    var j = 0
+    while true:
+        if j >= 5:
+            break
+        j = j + 1
+    print(j)   // should be 5
+
+    print("--- continue ---")
+
+    // Skip evens
+    var k = 0
+    var sum_odd = 0
+    while k < 10:
+        k = k + 1
+        if k % 2 == 0:
+            continue
+        sum_odd = sum_odd + k
+    print(sum_odd)  // 1+3+5+7+9 = 25
+
+    print("--- loop infinite ---")
+
+    // Infinite loop with break
+    var cnt = 0
+    loop:
+        cnt = cnt + 1
+        if cnt >= 3:
+            break
+    print(cnt)
+
+    print("=== Test 04 PASSED ===")

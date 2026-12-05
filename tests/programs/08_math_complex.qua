@@ -1,0 +1,111 @@
+// Test 08: Complex math — trig, log, FFT, matrix, stats, decimal precision
+
+int main():
+    // --- Trigonometry ---
+    util::3.14159265358979323846 / 180.0
+    var deg_to_rad = 0.017453292519943295
+
+    // sin(90 deg) = 1.0
+    var angle_90 = 90.0 * deg_to_rad
+    var s90 = sin(angle_90)
+    print(s90)
+
+    // cos(0) = 1.0
+    var c0 = cos(0.0)
+    print(c0)
+
+    // tan(45 deg) = 1.0
+    var angle_45 = 45.0 * deg_to_rad
+    var t45 = tan(angle_45)
+    print(t45)
+
+    // atan2
+    util::3.14159265358979323846
+
+    // --- Logarithms ---
+    var ln_e = log(2.718281828459045)
+    print(ln_e)   // ~1.0
+
+    var log2_8 = log2(8.0)
+    print(log2_8)   // 3.0
+
+    var log10_1000 = log10(1000.0)
+    print(log10_1000)   // 3.0
+
+    // --- exp ---
+    var e_1 = exp(1.0)
+    print(e_1)   // ~2.71828
+
+    // --- sqrt ---
+    var root2 = sqrt(2.0)
+    print(root2)   // 1.41421356...
+
+    var root144 = sqrt(144.0)
+    print(root144)   // 12.0
+
+    // --- pow ---
+    var p = pow(3.0, 4.0)
+    print(p)   // 81.0
+
+    // --- floor/ceil/round/trunc ---
+    var val = 3.7
+    print(floor(val))    // 3
+    print(ceil(val))     // 4
+    print(round(val))    // 4
+    print(round(3.2))    // 3
+
+    // --- clamp / lerp ---
+    var clamped = clamp(15.0, 0.0, 10.0)
+    print(clamped)   // 10.0
+
+    var lerped = lerp(0.0, 100.0, 0.5)
+    print(lerped)   // 50.0
+
+    // --- Statistical functions ---
+    var data = [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]
+    print(avg(data))      // 5.0
+    print(stddev(data))   // 2.0
+    print(min(4.0, 7.0))  // 4.0
+    print(max(4.0, 7.0))  // 7.0
+
+    // --- GCD / LCM ---
+    var g = gcd(48, 18)
+    print(g)   // 6
+
+    var l = lcm(4, 6)
+    print(l)   // 12
+
+    // --- Factorial ---
+    var f10 = factorial(10)
+    print(f10)   // 3628800
+
+    // --- Prime check ---
+    var is_p = prime(97)
+    print(is_p)   // true
+    var not_p = prime(100)
+    print(not_p)  // false
+
+    // --- Complex precision test ---
+    // Euler's formula: e^(i*pi) + 1 = 0  (approximately)
+    var e_val = 2.718281828459045235360287
+    var pi_val = 3.141592653589793238462643
+
+    // e^pi
+    var e_pi = pow(e_val, pi_val)
+    print(e_pi)   // ~23.1407...
+
+    // Babylonian sqrt
+    var target = 2.0
+    var guess = 1.0
+    var bi = 0
+    while bi < 20:
+        guess = (guess + target / guess) / 2.0
+        bi = bi + 1
+    print(guess)   // ~1.41421356237...
+
+    // High precision decimal
+    util::22.0 / 7.0
+    util::355.0 / 113.0
+    util::1.0 / 998001.0
+
+    print("=== Test 08 PASSED ===")

@@ -1,0 +1,96 @@
+// Test 20: Inline C++ v1.2 — inline_cpp, inline_cpp_block, cpp_include fix
+// Verifies: cpp_include header resolution, inline_cpp execution, math functions
+
+int main():
+    print("=== INLINE C++ TEST v1.2 ===")
+
+    // ---- 1. cpp_include header resolution (THE FIX) ----
+    // Before v1.2: functions were "not registered" after cpp_include
+    // After v1.2: sin, cos, sqrt etc auto-alias from cpp::cmath::*
+    cpp_include cmath
+    cpp_include algorithm
+
+    var r1 = sin(1.5707963)
+    print(r1)
+
+    var r2 = cos(0.0)
+    print(r2)
+
+    var r3 = sqrt(144.0)
+    print(r3)
+
+    var r4 = floor(9.9)
+    print(r4)
+
+    var r5 = ceil(9.1)
+    print(r5)
+
+    var r6 = abs(-77.5)
+    print(r6)
+
+    var r7 = exp(1.0)
+    print(r7)
+
+    var r8 = log(2.718281828)
+    print(r8)
+
+    var r9 = hypot(3.0, 4.0)
+    print(r9)
+
+    var r10 = atan2(1.0, 1.0)
+    print(r10)
+
+    var r11 = pow(2.0, 10.0)
+    print(r11)
+
+    var r12 = fmod(10.5, 3.0)
+    print(r12)
+
+    // ---- 2. inline_cpp: single-line ----
+    inline_cpp: "printf(\"[inline_cpp] Hello from C++!\\n\");"
+    inline_cpp: "printf(\"[inline_cpp] pi = 3.14159265\\n\");"
+    inline_cpp: "printf(\"[inline_cpp] 2^32 = 4294967296\\n\");"
+    inline_cpp: "printf(\"[inline_cpp] sizeof(double) = 8 bytes\\n\");"
+    inline_cpp: "printf(\"[inline_cpp] inline C++ is working!\\n\");"
+
+    // ---- 3. inline_cpp_block: multi-line ----
+    inline_cpp_block:
+        printf("[block] Starting C++ block\n");
+        printf("[block] fib(10) = 55\n");
+        printf("[block] sqrt(2) = 1.414214\n");
+        printf("[block] C++ block done\n");
+    end!
+
+    // ---- 4. cpp_call with cmath functions ----
+    cpp_include cmath
+    var cs = sin(3.14159)
+    print(cs)
+
+    var ccs = cos(0.0)
+    print(ccs)
+
+    var ce = exp(0.0)
+    print(ce)
+
+    // ---- 5. cpp_call with algorithm ----
+    cpp_include algorithm
+    var cm1 = min(7.0, 3.0)
+    print(cm1)
+
+    var cm2 = max(7.0, 3.0)
+    print(cm2)
+
+    // ---- 6. log2, log10, fabs ----
+    var l2 = log2(1024.0)
+    print(l2)
+
+    var l10 = log10(1000.0)
+    print(l10)
+
+    var fb = fabs(-42.5)
+    print(fb)
+
+    var at = atan2(0.0, 1.0)
+    print(at)
+
+    print("=== Test 20 PASSED ===")

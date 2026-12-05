@@ -1,0 +1,169 @@
+// Test 16: Tools — text processor, data transformer, CLI tool
+
+int main():
+    print("=== Quartz Text Processing Tool ===")
+
+    // --- Word Counter ---
+    func count_words:
+        var text = "The quick brown fox jumps over the lazy dog near the river"
+        var words = split(text, " ")
+        var wc = len(words)
+        print(wc)   // 12
+    end!
+
+    count_words()
+
+    // --- Frequency Analysis ---
+    var sample = "abracadabra"
+    var chars = split(sample, "")
+    var freq_a = 0
+    var freq_b = 0
+    var freq_c = 0
+    var freq_d = 0
+    var freq_r = 0
+
+    var ci = 0
+    while ci < len(chars):
+        var ch = chars[ci]
+        if ch == "a":
+            freq_a = freq_a + 1
+        if ch == "b":
+            freq_b = freq_b + 1
+        if ch == "c":
+            freq_c = freq_c + 1
+        if ch == "d":
+            freq_d = freq_d + 1
+        if ch == "r":
+            freq_r = freq_r + 1
+        ci = ci + 1
+
+    print(freq_a)   // 5
+    print(freq_b)   // 2
+    print(freq_c)   // 1
+    print(freq_d)   // 1
+    print(freq_r)   // 2
+
+    // --- CSV parser ---
+    func parse_csv:
+        var csv = "nama,usia,kota\nGerrard,20,Jakarta\nAnna,25,Bandung\nBudi,30,Surabaya"
+        var lines = split(csv, "\n")
+        var header = lines[0]
+        var row1 = lines[1]
+        var row2 = lines[2]
+        var row3 = lines[3]
+
+        print(header)
+        print(row1)
+
+        var cols1 = split(row1, ",")
+        print(cols1[0])   // Gerrard
+        print(cols1[1])   // 20
+        print(cols1[2])   // Jakarta
+    end!
+
+    parse_csv()
+
+    // --- Template engine ---
+    func render_template:
+        var tmpl = "Halo {name}! Kamu berumur {age} tahun dan tinggal di {city}."
+        var rendered = strformat(tmpl, "Gerrard", 20, "Jakarta")
+        print(rendered)
+    end!
+
+    render_template()
+
+    // --- Number formatter ---
+    func format_number:
+        var n = 1234567.89
+        // Format with separators (simulated)
+        var int_part = floor(n)
+        var dec_part = n - int_part
+        print(int_part)
+        print(dec_part)
+    end!
+
+    format_number()
+
+    // --- Data pipeline ---
+    print("--- Data Pipeline ---")
+    var raw_data = "10,20,abc,30,xyz,40,50,bad,60"
+    var items = split(raw_data, ",")
+    var clean = []
+    var valid_sum = 0.0
+    var valid_count = 0
+
+    var di = 0
+    while di < len(items):
+        var item = items[di]
+        var num = to_int(item)
+        if num > 0:
+            valid_sum = valid_sum + num
+            valid_count = valid_count + 1
+        di = di + 1
+
+    print(valid_count)   // 6
+    print(valid_sum)     // 210
+    if valid_count > 0:
+        print(valid_sum / valid_count)   // 35.0
+
+    // --- Log parser ---
+    var log_lines = [
+        "2024-01-01 INFO server started",
+        "2024-01-01 ERROR connection failed",
+        "2024-01-01 INFO request processed",
+        "2024-01-01 WARN memory high",
+        "2024-01-01 ERROR timeout"
+    ]
+    var error_count = 0
+    var warn_count  = 0
+    var info_count  = 0
+    var li = 0
+    while li < len(log_lines):
+        var line = log_lines[li]
+        var found_err = strfind(line, "ERROR")
+        var found_warn = strfind(line, "WARN")
+        var found_info = strfind(line, "INFO")
+        if found_err >= 0:
+            error_count = error_count + 1
+        if found_warn >= 0:
+            warn_count = warn_count + 1
+        if found_info >= 0:
+            info_count = info_count + 1
+        li = li + 1
+
+    print(error_count)   // 2
+    print(warn_count)    // 1
+    print(info_count)    // 2
+
+    // --- Hash table (simulated) ---
+    var keys   = ["alpha", "beta", "gamma", "delta"]
+    var values = [1, 2, 3, 4]
+    var lookup_key = "gamma"
+    var ki = 0
+    var found_v = -1
+    while ki < len(keys):
+        if keys[ki] == lookup_key:
+            found_v = values[ki]
+        ki = ki + 1
+    print(found_v)   // 3
+
+    // --- ASCII Art generator ---
+    var banner = ""
+    var bi = 0
+    while bi < 20:
+        banner = banner + "*"
+        bi = bi + 1
+    print(banner)
+    print("*  QUARTZ LANGUAGE  *")
+    print(banner)
+
+    // --- File-based tool ---
+    var report = "=== Quartz Tool Report ===\n"
+    report = report + "Words processed: 1000\n"
+    report = report + "Errors found: " + to_str(error_count) + "\n"
+    report = report + "Data pipeline: OK\n"
+    file_write("/tmp/quartz_report.txt", report)
+    var saved = file_read("/tmp/quartz_report.txt")
+    print(saved)
+
+    print("=== Test 16 PASSED ===")

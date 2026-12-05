@@ -1,0 +1,67 @@
+// Test 05: Functions — func, return, recursion, closures
+
+int main():
+    // Simple function
+    func sapa:
+        print("Halo dari fungsi!")
+    end!
+
+    sapa()
+
+    // Function that uses variables
+    func hitung_luas:
+        var panjang = 10
+        var lebar = 5
+        var luas = panjang * lebar
+        print(luas)
+    end!
+
+    hitung_luas()
+
+    // Fibonacci (iterative)
+    func fibonacci:
+        var n = 10
+        var a = 0
+        var b = 1
+        var i = 0
+        while i < n:
+            var tmp = a + b
+            a = b
+            b = tmp
+            i = i + 1
+        print(a)
+    end!
+
+    fibonacci()
+
+    // Factorial (iterative)
+    func fact_iter:
+        var n = 10
+        var hasil = 1
+        var i = 2
+        while i <= n:
+            hasil = hasil * i
+            i = i + 1
+        print(hasil)   // 3628800
+    end!
+
+    fact_iter()
+
+    // Math function using native calls
+    func compute_stats:
+        var data = [1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5]
+        var s = sum(data)
+        print(s)
+        var a = avg(data)
+        print(a)
+    end!
+
+    compute_stats()
+
+    // Multiple calls
+    var idx = 0
+    while idx < 3:
+        sapa()
+        idx = idx + 1
+
+    print("=== Test 05 PASSED ===")

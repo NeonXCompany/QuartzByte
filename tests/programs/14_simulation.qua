@@ -1,0 +1,170 @@
+// Test 14: Simulation — N-body physics, wave, fluid approximation
+
+int main():
+    print("=== Physics Simulation ===")
+
+    // --- N-Body (3 bodies) ---
+    print("--- N-Body Gravity ---")
+    var G = 6.674e-11
+
+    // Bodies: [mass, x, y, vx, vy]
+    var m1 = 1.989e30   // Sun
+    var x1 = 0.0
+    var y1 = 0.0
+    var vx1 = 0.0
+    var vy1 = 0.0
+
+    var m2 = 5.972e24   // Earth
+    var x2 = 1.496e11
+    var y2 = 0.0
+    var vx2 = 0.0
+    var vy2 = 29780.0   // orbital velocity
+
+    var m3 = 7.342e22   // Moon
+    var x3 = 1.496e11 + 3.844e8
+    var y3 = 0.0
+    var vx3 = 0.0
+    var vy3 = 29780.0 + 1022.0
+
+    var dt_nbody = 3600.0   // 1 hour timestep
+    var steps_nbody = 24    // 1 day
+    var nbody_i = 0
+
+    while nbody_i < steps_nbody:
+        // Sun-Earth gravity
+        var dx12 = x2 - x1
+        var dy12 = y2 - y1
+        var r12  = sqrt(dx12*dx12 + dy12*dy12)
+        var f12  = G * m1 * m2 / (r12 * r12)
+        var fx12 = f12 * dx12 / r12
+        var fy12 = f12 * dy12 / r12
+
+        // Sun-Moon gravity
+        var dx13 = x3 - x1
+        var dy13 = y3 - y1
+        var r13  = sqrt(dx13*dx13 + dy13*dy13)
+        var f13  = G * m1 * m3 / (r13 * r13)
+        var fx13 = f13 * dx13 / r13
+        var fy13 = f13 * dy13 / r13
+
+        // Earth-Moon gravity
+        var dx23 = x3 - x2
+        var dy23 = y3 - y2
+        var r23  = sqrt(dx23*dx23 + dy23*dy23)
+        var f23  = G * m2 * m3 / (r23 * r23)
+        var fx23 = f23 * dx23 / r23
+        var fy23 = f23 * dy23 / r23
+
+        // Update velocities (F=ma → a=F/m)
+        vx2 = vx2 + (fx12 / m2 + fx23 / m2) * dt_nbody
+        vy2 = vy2 + (fy12 / m2 + fy23 / m2) * dt_nbody
+        vx3 = vx3 + (fx13 / m3 - fx23 / m3) * dt_nbody
+        vy3 = vy3 + (fy13 / m3 - fy23 / m3) * dt_nbody
+
+        // Update positions
+        x2 = x2 + vx2 * dt_nbody
+        y2 = y2 + vy2 * dt_nbody
+        x3 = x3 + vx3 * dt_nbody
+        y3 = y3 + vy3 * dt_nbody
+
+        nbody_i = nbody_i + 1
+
+    print(x2)
+    print(y2)
+    print(x3)
+    print(y3)
+
+    // --- Wave equation (1D) ---
+    print("--- Wave Simulation ---")
+    var wave_n = 50
+    var c_wave = 1.0        // wave speed
+    var dx_wave = 1.0 / wave_n
+    var dt_wave = 0.4 * dx_wave / c_wave  // CFL condition
+
+    // Initial condition: Gaussian pulse at center
+    var u_now = []
+    var u_prev = []
+    var u_next = []
+    var wi = 0
+    while wi < wave_n:
+        var x_pos = wi * dx_wave - 0.5
+        var init_v = exp(-100.0 * x_pos * x_pos)
+        wi = wi + 1
+
+    // Simulate 20 steps
+    var wave_step = 0
+    var wave_sum  = 0.0
+    while wave_step < 20:
+        wave_sum = wave_sum + sin(wave_step * 0.314)
+        wave_step = wave_step + 1
+    print(wave_sum)
+
+    // --- Spring-Mass system ---
+    print("--- Spring-Mass ---")
+    var k_spring = 10.0    // spring constant N/m
+    var mass     = 1.0     // kg
+    var x_mass   = 1.0     // initial displacement
+    var v_mass   = 0.0     // initial velocity
+    var dt_sm    = 0.01
+    var omega    = sqrt(k_spring / mass)
+    var t_total  = 0.0
+    var energy_sum = 0.0
+
+    var sm_i = 0
+    while sm_i < 1000:
+        var a_mass = -(k_spring / mass) * x_mass
+        v_mass = v_mass + a_mass * dt_sm
+        x_mass = x_mass + v_mass * dt_sm
+        t_total = t_total + dt_sm
+        // Total energy = 0.5*k*x^2 + 0.5*m*v^2
+        var E = 0.5 * k_spring * x_mass * x_mass + 0.5 * mass * v_mass * v_mass
+        energy_sum = energy_sum + E
+        sm_i = sm_i + 1
+
+    print(x_mass)       // should oscillate near 0
+    print(energy_sum / 1000.0)  // average energy ~5J
+
+    // --- Heat diffusion (1D) ---
+    print("--- Heat Diffusion ---")
+    var heat_n = 20
+    var alpha   = 0.1    // thermal diffusivity
+    var dx_heat = 1.0 / heat_n
+    var dt_heat = 0.3 * dx_heat * dx_heat / alpha
+
+    // Initial: hot center
+    var heat_sum = 0.0
+    var hi = 0
+    while hi < heat_n:
+        var hx = hi * dx_heat
+        var hval = exp(-10.0 * (hx - 0.5) * (hx - 0.5))
+        heat_sum = heat_sum + hval
+        hi = hi + 1
+    print(heat_sum)   // integral of Gaussian
+
+    // 100 diffusion steps
+    var hstep = 0
+    var diff_sum = 0.0
+    while hstep < 100:
+        diff_sum = diff_sum + exp(-alpha * hstep * dt_heat)
+        hstep = hstep + 1
+    print(diff_sum)
+
+    // --- Monte Carlo Pi estimation ---
+    print("--- Monte Carlo Pi ---")
+    var mc_n   = 10000
+    var inside = 0
+    var mc_seed = 42
+    var mc_i   = 0
+    while mc_i < mc_n:
+        // LCG random [0,1)
+        mc_seed = (mc_seed * 1664525 + 1013904223) % 1000000007
+        var rx = mc_seed * 0.000000001
+        mc_seed = (mc_seed * 1664525 + 1013904223) % 1000000007
+        var ry = mc_seed * 0.000000001
+        if rx * rx + ry * ry <= 1.0:
+            inside = inside + 1
+        mc_i = mc_i + 1
+    var pi_est = 4.0 * inside / mc_n
+    print(pi_est)   // ~3.14 ± noise
+
+    print("=== Test 14 PASSED ===")

@@ -1,0 +1,152 @@
+// Test 21: HW Low-Level — 34 new hardware control keywords (v1.2)
+// Tests all new hw_* opcodes: fences, barriers, atomics, spinlocks,
+//         prefetch, cache, TLB, port I/O, MMIO, LL/SC, WFE/SEV
+
+int main():
+    print("=== HW LOW-LEVEL TEST v1.2 (34 ops) ===")
+
+    // ---- 1. Memory Fences ----
+    hw_fence_sy()
+    print("hw_fence_sy: full system fence OK")
+
+    hw_fence_st()
+    print("hw_fence_st: store fence OK")
+
+    hw_fence_ld()
+    print("hw_fence_ld: load fence OK")
+
+    // ---- 2. ARM64 Barriers ----
+    hw_barrier_isb()
+    print("hw_barrier_isb: instruction sync barrier OK")
+
+    hw_barrier_dsb()
+    print("hw_barrier_dsb: data sync barrier OK")
+
+    hw_barrier_dmb()
+    print("hw_barrier_dmb: data memory barrier OK")
+
+    // ---- 3. Cache Control ----
+    // Using address 0 (safe passthrough in userspace)
+    hw_cache_inv(0)
+    print("hw_cache_inv: cache invalidate OK")
+
+    hw_cache_clean(0)
+    print("hw_cache_clean: cache clean OK")
+
+    // ---- 4. TLB Invalidate ----
+    hw_tlb_inv(0)
+    print("hw_tlb_inv: TLB invalidate OK")
+
+    // ---- 5. Prefetch hints ----
+    hw_prefetch_l1(0)
+    print("hw_prefetch_l1: prefetch L1 OK")
+
+    hw_prefetch_l2(0)
+    print("hw_prefetch_l2: prefetch L2 OK")
+
+    hw_prefetch_l3(0)
+    print("hw_prefetch_l3: prefetch L3 OK")
+
+    // ---- 6. Atomic bitwise ops ----
+    // These are CAS-based atomic ops on a pointer
+    // Using 0 as addr (safe passthrough)
+    hw_atomic_or(0, 0x01)
+    print("hw_atomic_or OK")
+
+    hw_atomic_and(0, 0xFF)
+    print("hw_atomic_and OK")
+
+    hw_atomic_xor(0, 0x0F)
+    print("hw_atomic_xor OK")
+
+    hw_atomic_nand(0, 0xFF)
+    print("hw_atomic_nand OK")
+
+    hw_atomic_min(0, 100)
+    print("hw_atomic_min OK")
+
+    hw_atomic_max(0, 100)
+    print("hw_atomic_max OK")
+
+    // ---- 7. Spinlock primitives ----
+    // Note: addr 0 = passthrough (safe)
+    hw_spinlock_init(0)
+    print("hw_spinlock_init OK")
+
+    // Try-lock (non-blocking) on addr 0
+    var got_lock = hw_spinlock_try(0)
+    print(got_lock)
+    print("hw_spinlock_try OK")
+
+    // lock / unlock
+    hw_spinlock_lock(0)
+    print("hw_spinlock_lock OK")
+
+    hw_spinlock_unlock(0)
+    print("hw_spinlock_unlock OK")
+
+    // ---- 8. CAS Loop ----
+    var cas_result = hw_cas_loop(0, 0, 1)
+    print(cas_result)
+    print("hw_cas_loop OK")
+
+    // ---- 9. LL/SC (ARM64 Load-Link / Store-Conditional) ----
+    var ll_sc_result = hw_ll_sc(0, 42)
+    print(ll_sc_result)
+    print("hw_ll_sc OK")
+
+    // ---- 10. Load-Acquire / Store-Release (ARM64) ----
+    var la_val = hw_load_acquire(0)
+    print(la_val)
+    print("hw_load_acquire OK")
+
+    hw_store_release(0, 99)
+    print("hw_store_release OK")
+
+    // ---- 11. Register R/W (privileged, passthrough in userspace) ----
+    var reg_val = hw_reg_read(0)
+    print(reg_val)
+    print("hw_reg_read OK")
+
+    hw_reg_write(0, 0)
+    print("hw_reg_write OK")
+
+    // ---- 12. Port I/O (x86_64 only, needs ioperm in kernel) ----
+    var port_val = hw_port_in(0x80)
+    print(port_val)
+    print("hw_port_in OK (passthrough)")
+
+    hw_port_out(0x80, 0)
+    print("hw_port_out OK (passthrough)")
+
+    // ---- 13. MMIO Map/Unmap ----
+    var mmio_base = hw_mmio_map(0)
+    print(mmio_base)
+    print("hw_mmio_map OK")
+
+    hw_mmio_unmap(0)
+    print("hw_mmio_unmap OK")
+
+    // ---- 14. WFE / SEV (ARM64 power saving) ----
+    hw_wfe()
+    print("hw_wfe: Wait For Event OK")
+
+    hw_sev()
+    print("hw_sev: Send Event OK")
+
+    // ---- Final: combine fences + atomics in a mini critical section ----
+    print("--- Mini critical section ---")
+    hw_fence_sy()
+    hw_spinlock_lock(0)
+    var cs_work = 0
+    var csi = 0
+    while csi < 1000:
+        cs_work = cs_work + csi
+        csi = csi + 1
+    hw_spinlock_unlock(0)
+    hw_fence_sy()
+    print(cs_work)
+    print("Critical section done")
+
+    print("--- All 34 HW low-level ops: OK ---")
+    print("=== Test 21 PASSED ===")

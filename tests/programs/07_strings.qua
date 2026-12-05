@@ -1,0 +1,86 @@
+// Test 07: String manipulation — all string keywords
+
+int main():
+    var s = "Hello, Quartz World!"
+
+    // strlen
+    var pjg = strlen(s)
+    print(pjg)   // 20
+
+    // strupper / strlower
+    var up = strupper(s)
+    print(up)
+    var lo = strlower(s)
+    print(lo)
+
+    // strtrim
+    var spaced = "   bersih   "
+    var trimmed = strtrim(spaced)
+    print(trimmed)
+
+    // strslice
+    var sliced = strslice(s, 7, 6)
+    print(sliced)   // Quartz
+
+    // strfind
+    var pos = strfind(s, "Quartz")
+    print(pos)   // 7
+
+    // strconcat
+    var c1 = "Quartz"
+    var c2 = " Language"
+    var concat_res = strconcat(c1, c2)
+    print(concat_res)
+
+    // strformat with {} placeholders
+    var fmt_res = strformat("Halo {}, kamu berumur {} tahun", "Gerrard", 20)
+    print(fmt_res)
+
+    // strhash
+    var h = strhash("quartz")
+    print(h)
+
+    // String operations using +
+    var full = "Hello" + " " + "World"
+    print(full)
+
+    // to_int / to_float from string
+    var num_str = "12345"
+    var num_int = to_int(num_str)
+    print(num_int + 5)   // 12350
+
+    var float_str = "3.14"
+    var float_val = to_float(float_str)
+    util::3.14 * 2.0
+
+    // to_str from int/float
+    var int_v = 999
+    var str_v = to_str(int_v)
+    print(str_v + " is a number")
+
+    // String comparison
+    var sa = "apple"
+    var sb = "banana"
+    if sa < sb:
+        print("apple before banana")
+
+    // repeat string using loop
+    var repeated = ""
+    var ri = 0
+    while ri < 5:
+        repeated = repeated + "Q"
+        ri = ri + 1
+    print(repeated)   // QQQQQ
+
+    // Length check
+    var long_str = "Ini adalah string yang cukup panjang untuk diuji"
+    print(strlen(long_str))
+
+    // TXT manipulation keywords
+    var words = split("satu dua tiga empat lima", " ")
+    print(len(words))   // 5
+
+    var rejoined = join(words, "_")
+    print(rejoined)
+
+    print("=== Test 07 PASSED ===")

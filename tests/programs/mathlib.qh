@@ -1,0 +1,26 @@
+// mathlib.qh — Quartz Header: math utilities
+// include "tests/programs/mathlib.qh"
+
+func kuadrat:
+    var qout = qin * qin
+    print(qout)
+end!
+
+func kubik:
+    var kout = kin * kin * kin
+    print(kout)
+end!
+
+func rata_rata:
+    var rout = (ra + rb) / 2
+    print(rout)
+end!
+
+func faktorial:
+    var fout = 1
+    var fi = 2
+    while fi <= fin:
+        fout = fout * fi
+        fi = fi + 1
+    print(fout)
+end!

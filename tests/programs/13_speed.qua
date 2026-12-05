@@ -1,0 +1,123 @@
+// Test 13: Speed — high throughput computation benchmark
+
+int main():
+    print("=== Speed Benchmark ===")
+
+    // --- Benchmark 1: Integer loop (1 million) ---
+    var t1 = time_ns()
+    var sum_i = 0
+    var i = 0
+    while i < 1000000:
+        sum_i = sum_i + i
+        i = i + 1
+    var t2 = time_ns()
+    print(sum_i)         // 499999500000
+    print(t2 - t1)       // nanoseconds
+
+    // --- Benchmark 2: Float arithmetic (100k) ---
+    var tf1 = time_ns()
+    var fsum = 0.0
+    var fi = 0
+    while fi < 100000:
+        fsum = fsum + sin(fi * 0.001)
+        fi = fi + 1
+    var tf2 = time_ns()
+    print(fsum)
+    print(tf2 - tf1)
+
+    // --- Benchmark 3: util:: expressions ---
+    var tu1 = time_ns()
+    util::123456789 * 987654321
+    util::999999999 / 7
+    util::3.14159265358979 * 2.71828182845904
+    util::sqrt(2.0) * sqrt(3.0)
+    util::pow(2.0, 32.0)
+    util::log(2.718281828)
+    var tu2 = time_ns()
+    print(tu2 - tu1)
+
+    // --- Benchmark 4: String operations ---
+    var ts1 = time_ns()
+    var str_res = ""
+    var si = 0
+    while si < 1000:
+        str_res = str_res + to_str(si)
+        si = si + 1
+    var ts2 = time_ns()
+    print(strlen(str_res))
+    print(ts2 - ts1)
+
+    // --- Benchmark 5: Array operations ---
+    var ta1 = time_ns()
+    var big_arr = range(0, 10000)
+    var arr_sum = sum(big_arr)
+    var arr_avg = avg(big_arr)
+    var ta2 = time_ns()
+    print(arr_sum)
+    print(arr_avg)
+    print(ta2 - ta1)
+
+    // --- Benchmark 6: Fibonacci (iterative, 50 terms) ---
+    var tfib1 = time_ns()
+    var fa = 0
+    var fb = 1
+    var fib_i = 0
+    while fib_i < 50:
+        var ftmp = fa + fb
+        fa = fb
+        fb = ftmp
+        fib_i = fib_i + 1
+    var tfib2 = time_ns()
+    print(fa)
+    print(tfib2 - tfib1)
+
+    // --- Benchmark 7: Matrix-like computation ---
+    var tm1 = time_ns()
+    var n_mat = 100
+    var mat_sum = 0.0
+    var mi = 0
+    while mi < n_mat:
+        var mj = 0
+        while mj < n_mat:
+            mat_sum = mat_sum + sin(mi * 0.01) * cos(mj * 0.01)
+            mj = mj + 1
+        mi = mi + 1
+    var tm2 = time_ns()
+    print(mat_sum)
+    print(tm2 - tm1)
+
+    // --- Benchmark 8: Prime sieve (Eratosthenes) ---
+    var tp1 = time_ns()
+    var limit = 1000
+    var prime_count = 0
+    var pi = 2
+    while pi <= limit:
+        if prime(pi):
+            prime_count = prime_count + 1
+        pi = pi + 1
+    var tp2 = time_ns()
+    print(prime_count)   // 168 primes ≤ 1000
+    print(tp2 - tp1)
+
+    // --- Benchmark 9: GCD many times ---
+    var tg1 = time_ns()
+    var gcd_sum = 0
+    var gi = 1
+    while gi <= 1000:
+        var gj = gi + 1
+        gcd_sum = gcd_sum + gcd(gi * 2, gj * 3)
+        gi = gi + 1
+    var tg2 = time_ns()
+    print(gcd_sum)
+    print(tg2 - tg1)
+
+    // --- Benchmark 10: Sort 1000 elements ---
+    var tsort1 = time_ns()
+    var unsorted = range(999, -1, -1)  // descending
+    var sorted_arr = sort_arr(unsorted)
+    var tsort2 = time_ns()
+    print(sorted_arr[0])    // 0
+    print(sorted_arr[999])  // 999
+    print(tsort2 - tsort1)
+
+    print("=== Test 13 PASSED ===")

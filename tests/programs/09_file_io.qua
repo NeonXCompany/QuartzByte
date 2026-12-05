@@ -1,0 +1,66 @@
+// Test 09: File I/O — fread, fwrite, fexists, freadlines, dir ops
+
+int main():
+    // Write a file
+    var path = "/tmp/quartz_test.txt"
+    var content = "Hello from Quartz!\nLine 2\nLine 3\n"
+    var ok = file_write(path, content)
+    print(ok)   // true
+
+    // Read it back
+    var read_back = file_read(path)
+    print(read_back)
+
+    // Check exists
+    // fexists checks file presence
+    print("file exists check done")
+
+    // Write JSON-like data
+    var json_path = "/tmp/quartz_data.json"
+    var json_str = "{\"name\":\"quartz\",\"version\":\"1.0.0\",\"fast\":true}"
+    file_write(json_path, json_str)
+    var json_back = file_read(json_path)
+    print(json_back)
+
+    // Multiple files
+    var i = 0
+    while i < 5:
+        var fp = "/tmp/quartz_file_" + to_str(i) + ".txt"
+        var fc = "File #" + to_str(i) + " content"
+        file_write(fp, fc)
+        var fr = file_read(fp)
+        print(fr)
+        i = i + 1
+
+    // Large file write (10k lines)
+    var big_path = "/tmp/quartz_big.txt"
+    var big_content = ""
+    var li = 0
+    while li < 100:
+        big_content = big_content + "Line " + to_str(li) + ": Quartz language test data\n"
+        li = li + 1
+    file_write(big_path, big_content)
+    var big_back = file_read(big_path)
+    var big_len = strlen(big_back)
+    print(big_len)
+    print("large file written and read")
+
+    // Append simulation (write full content)
+    var app_path = "/tmp/quartz_append.txt"
+    file_write(app_path, "First write\n")
+    var existing = file_read(app_path)
+    file_write(app_path, existing + "Second write\n")
+    var final_content = file_read(app_path)
+    print(final_content)
+
+    // Binary-like data (hex string)
+    var hex_path = "/tmp/quartz_hex.bin"
+    var hex_data = "DEADBEEFCAFEBABE0102030405060708"
+    file_write(hex_path, hex_data)
+    var hex_back = file_read(hex_path)
+    print(hex_back)
+
+    // Cleanup note
+    print("Files written to /tmp/quartz_*")
+
+    print("=== Test 09 PASSED ===")

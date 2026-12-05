@@ -1,0 +1,70 @@
+// Test 10: CPU control, memory ops, hardware director
+
+int main():
+    // CPU info
+    var cores = cpu_cores()
+    print(cores)
+    print("CPU cores")
+
+    // Timestamp counter — rdtsc
+    var t1 = time_ns()
+    // Do some work
+    var sum_v = 0
+    var i = 0
+    while i < 10000:
+        sum_v = sum_v + i
+        i = i + 1
+    var t2 = time_ns()
+    var delta = t2 - t1
+    print(sum_v)
+    print("time delta (cycles):")
+    print(delta)
+
+    // Memory stat
+    mem_stat()
+
+    // Sleep test (1 ms)
+    var ts1 = time_ns()
+    sleep(1)
+    var ts2 = time_ns()
+    print("slept ~1ms")
+    print(ts2 - ts1)
+
+    // CPU fence test
+    cpu_fence
+    print("fence done")
+
+    // CPU pause test (spin)
+    var spin_i = 0
+    while spin_i < 100:
+        cpu_fence
+        spin_i = spin_i + 1
+    print("spin done")
+
+    // memalloc / memfree simulation
+    var buf_size = 1024
+    print("alloc/free test")
+    // Note: low-level memalloc exposed via native, tested here conceptually
+    // The actual call: memalloc(buf_size) → pointer
+
+    // Atomic operations (conceptual test)
+    var shared_counter = 0
+    var ai = 0
+    while ai < 1000:
+        shared_counter = shared_counter + 1
+        ai = ai + 1
+    print(shared_counter)   // 1000
+
+    // Data processor test — 1M ops
+    var dp_data = range(0, 1000)
+    var dp_sum = sum(dp_data)
+    print(dp_sum)   // 499500
+
+    var dp_avg = avg(dp_data)
+    print(dp_avg)   // 499.5
+
+    // Prefetch hint (passthrough in userspace)
+    cpu_fence
+    print("memory barrier executed")
+
+    print("=== Test 10 PASSED ===")

@@ -1,0 +1,50 @@
+// Test 03: Logic, if/else, comparison
+
+int main():
+    var x = 10
+    var y = 20
+
+    if x < y:
+        print("x lebih kecil dari y")
+    else:
+        print("x lebih besar atau sama dengan y")
+
+    if x == 10:
+        print("x adalah 10")
+
+    if y != 10:
+        print("y bukan 10")
+
+    // Boolean logic
+    var cond1 = true
+    var cond2 = false
+
+    if cond1 and not cond2:
+        print("cond1 true, cond2 false")
+
+    if cond1 or cond2:
+        print("salah satu true")
+
+    // Nested if
+    var nilai = 85
+    if nilai >= 90:
+        print("Grade: A")
+    else:
+        if nilai >= 80:
+            print("Grade: B")
+        else:
+            if nilai >= 70:
+                print("Grade: C")
+            else:
+                print("Grade: D")
+
+    // Bitwise
+    var flags = 0b1010
+    var mask  = 0b1100
+    util::0b1010 & 0b1100
+    util::0b1010 | 0b1100
+    util::0b1010 ^ 0b1100
+    util::0b1010 << 2
+    util::0b1010 >> 1
+
+    print("=== Test 03 PASSED ===")

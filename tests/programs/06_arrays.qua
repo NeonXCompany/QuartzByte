@@ -1,0 +1,68 @@
+// Test 06: Arrays, split, point, save::, data ops
+
+int main():
+    // Basic array literal
+    var arr = [10, 20, 30, 40, 50]
+    print(arr)
+
+    // len
+    var pjg = len(arr)
+    print(pjg)   // 5
+
+    // Access by index
+    var el0 = arr[0]
+    print(el0)   // 10
+
+    // --- split ---
+    var angka = 1,2,3,4,5
+    split(angka)
+    print(angka)
+
+    var nama_str = "gerrard"
+    split(nama_str)
+    print(nama_str)
+
+    // --- point ---
+    var list_val = [100, 200, 300, 400]
+    point list_val = 1
+    // prints 200, rest = [300, 400]
+
+    // --- save:: ---
+    var bank = storage
+    var data_angka = [1, 2, 3, 4, 5]
+    save::bank = storage = data_angka
+    print(bank)
+
+    // --- Array operations ---
+    var nums = [5, 3, 8, 1, 9, 2, 7]
+    var sorted = sort_arr(nums)
+    print(sorted)
+
+    // sum/avg on array
+    var total = sum(nums)
+    print(total)   // 35
+    var rata = avg(nums)
+    print(rata)    // 5.0
+
+    // filter: keep > 4
+    var big = filter_arr(nums)
+    print(big)
+
+    // range
+    var r = range(0, 10, 2)
+    print(r)   // [0,2,4,6,8]
+
+    // join
+    var joined = join(r, "-")
+    print(joined)
+
+    // string split
+    var parts = split("hello,world,quartz", ",")
+    print(parts)
+
+    // nested array
+    var matrix_2d = [[1,2,3],[4,5,6],[7,8,9]]
+    var row0 = matrix_2d[0]
+    print(row0)
+
+    print("=== Test 06 PASSED ===")

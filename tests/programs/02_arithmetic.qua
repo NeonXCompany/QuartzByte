@@ -1,0 +1,36 @@
+// Test 02: Arithmetic — util::, math ops, decimal accuracy
+
+int main():
+    // Basic util:: math expression
+    util::12+12
+    util::1+1
+    util::100*200
+    util::999/3
+    util::17%5
+    util::2^10
+
+    // Decimal precision
+    util::3.14159265358979323846 * 2.0
+    util::1.0/3.0
+    util::0.1+0.2
+
+    // Integer math
+    var a = 100
+    var b = 37
+    var soma = a + b
+    print(soma)
+    var diff = a - b
+    print(diff)
+    var prod = a * b
+    print(prod)
+    var quot = a / b
+    print(quot)
+    var rem = a % b
+    print(rem)
+
+    // Power
+    var base = 2
+    var exp_v = 16
+    util::2^16
+
+    print("=== Test 02 PASSED ===")

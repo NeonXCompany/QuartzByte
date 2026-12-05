@@ -1,0 +1,160 @@
+// Test 15: Application — scientific calculator with history
+
+int main():
+    print("=== Quartz Scientific Calculator App ===")
+
+    // --- Memory registers ---
+    var mem_A = 0.0
+    var mem_B = 0.0
+    var mem_C = 0.0
+    var history = []
+    var hist_len = 0
+
+    // --- Basic operations ---
+    func do_add:
+        var a = 15.5
+        var b = 24.3
+        var r = a + b
+        print(r)
+        return r
+    end!
+
+    func do_sub:
+        var a = 100.0
+        var b = 37.5
+        var r = a - b
+        print(r)
+        return r
+    end!
+
+    func do_mul:
+        var a = 7.0
+        var b = 8.0
+        var r = a * b
+        print(r)
+        return r
+    end!
+
+    func do_div:
+        var a = 22.0
+        var b = 7.0
+        var r = a / b
+        print(r)
+        return r
+    end!
+
+    do_add()
+    do_sub()
+    do_mul()
+    do_div()
+
+    // --- Scientific operations ---
+    var pi = 3.141592653589793
+    var e_base = 2.718281828459045
+
+    // sin, cos, tan
+    var angles = [0.0, 30.0, 45.0, 60.0, 90.0]
+    var deg = pi / 180.0
+    var ang_i = 0
+    while ang_i < 5:
+        var rad = angles[ang_i] * deg
+        var sv = sin(rad)
+        var cv = cos(rad)
+        ang_i = ang_i + 1
+    print("trig done")
+
+    // log and exp
+    var vals = [1.0, 2.0, 5.0, 10.0, 100.0, e_base]
+    var vi = 0
+    while vi < 6:
+        var lv = log(vals[vi])
+        vi = vi + 1
+    print("log done")
+
+    // powers
+    var base_arr = [2.0, 3.0, 5.0, 10.0]
+    var exp_arr  = [8.0, 4.0, 3.0, 6.0]
+    var pi2 = 0
+    while pi2 < 4:
+        var pv = pow(base_arr[pi2], exp_arr[pi2])
+        pi2 = pi2 + 1
+    print("pow done")
+
+    // factorial chain
+    var facts = []
+    var fi = 0
+    while fi < 13:
+        var fv = factorial(fi)
+        fi = fi + 1
+    print("factorial done")
+
+    // --- Equation solver (quadratic) ---
+    // ax² + bx + c = 0
+    // x = (-b ± sqrt(b²-4ac)) / 2a
+    func solve_quadratic:
+        var a = 1.0
+        var b = -5.0
+        var c = 6.0
+        var disc = b*b - 4.0*a*c
+        if disc < 0.0:
+            print("No real roots")
+        else:
+            var x1 = (-b + sqrt(disc)) / (2.0 * a)
+            var x2 = (-b - sqrt(disc)) / (2.0 * a)
+            print(x1)   // 3.0
+            print(x2)   // 2.0
+    end!
+
+    solve_quadratic()
+
+    // --- Statistics calculator ---
+    var dataset = [23, 45, 12, 67, 34, 89, 56, 11, 78, 90, 43, 65]
+    print(sum(dataset))
+    print(avg(dataset))
+    print(stddev(dataset))
+    var sorted_ds = sort_arr(dataset)
+    print(sorted_ds[0])    // min = 11
+    print(sorted_ds[11])   // max = 90
+
+    // Median
+    var mid1 = sorted_ds[5]
+    var mid2 = sorted_ds[6]
+    var med = (mid1 + mid2) / 2.0
+    print(med)
+
+    // --- Unit converter ---
+    func celsius_to_fahrenheit:
+        var c = 100.0
+        var f = c * 9.0 / 5.0 + 32.0
+        print(f)   // 212.0
+    end!
+
+    func km_to_miles:
+        var km = 42.195   // marathon
+        var mi = km * 0.621371
+        print(mi)   // 26.21876...
+    end!
+
+    celsius_to_fahrenheit()
+    km_to_miles()
+
+    // --- Currency calculator ---
+    var usd = 100.0
+    var idr = usd * 15800.0  // 1 USD = 15800 IDR (example)
+    print(idr)
+    var eur = usd * 0.92
+    print(eur)
+    var jpy = usd * 149.5
+    print(jpy)
+
+    // --- Memory operations ---
+    mem_A = 42.0
+    mem_B = 58.0
+    mem_C = mem_A + mem_B
+    print(mem_C)   // 100.0
+
+    // Chain calculation
+    var chain = sqrt(mem_C) * pow(2.0, 3.0) / log(e_base)
+    print(chain)   // sqrt(100)*8/1 = 80.0
+
+    print("=== Test 15 PASSED ===")

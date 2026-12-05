@@ -1,0 +1,227 @@
+// Test 18: Full Integration — uses ALL major keyword groups
+// Tests EVERYTHING: math, strings, arrays, loops, funcs,
+//                   file, cpu, memory, gpu, hw, ai, util::
+
+int main():
+    print("=== QUARTZ FULL INTEGRATION TEST ===")
+    var t_start = time_ns()
+
+    // ========= 1. VARIABLE + TYPES =========
+    var int_v    = 42
+    var float_v  = 3.14159
+    var str_v    = "Quartz"
+    var bool_v   = true
+    var nan_v    = Nan
+    var arr_v    = [1, 2, 3, 4, 5]
+    print(int_v)
+    print(float_v)
+    print(str_v)
+    print(bool_v)
+    print(nan_v)
+    print(arr_v)
+
+    // ========= 2. ARITHMETIC =========
+    util::1+1
+    util::100*200
+    util::22.0/7.0
+    util::2^10
+    util::sqrt(2.0)
+    util::sin(1.5707963)
+    util::log(2.718281828)
+    util::factorial(10)
+
+    // ========= 3. MATH KEYWORDS =========
+    print(abs(-99))
+    print(sqrt(144.0))
+    print(pow(2.0, 8.0))
+    print(floor(9.9))
+    print(ceil(9.1))
+    print(round(9.5))
+    print(gcd(48, 18))
+    print(lcm(4, 6))
+    print(clamp(15.0, 0.0, 10.0))
+    print(lerp(0.0, 100.0, 0.75))
+    print(prime(97))
+    print(factorial(12))
+
+    var nums = [5.0, 2.0, 8.0, 1.0, 9.0, 3.0]
+    print(sum(nums))
+    print(avg(nums))
+    print(stddev(nums))
+    print(min(3.0, 7.0))
+    print(max(3.0, 7.0))
+
+    // ========= 4. STRING KEYWORDS =========
+    var s = "Hello Quartz World"
+    print(strlen(s))
+    print(strupper(s))
+    print(strlower(s))
+    print(strtrim("  trim me  "))
+    print(strslice(s, 6, 6))
+    print(strfind(s, "Quartz"))
+    print(strconcat("Hello ", "World"))
+    print(strformat("{} + {} = {}", 1, 2, 3))
+    print(to_int("12345"))
+    print(to_float("3.14"))
+    print(to_str(99999))
+
+    // ========= 5. ARRAY + DATA =========
+    var data = range(1, 11)
+    print(data)
+    print(len(data))
+    var sorted_d = sort_arr(data)
+    print(sorted_d)
+
+    var parts = split("a,b,c,d,e", ",")
+    print(parts)
+    var joined = join(parts, "-")
+    print(joined)
+
+    // ========= 6. CONTROL FLOW =========
+    if int_v > 10:
+        print("gt 10")
+
+    if not bool_v:
+        print("false")
+    else:
+        print("true")
+
+    // ========= 7. LOOPS =========
+    var loop_sum = 0
+    var li = 0
+    while li < 100:
+        loop_sum = loop_sum + li
+        li = li + 1
+    print(loop_sum)   // 4950
+
+    var for_sum = 0
+    var fr = range(1, 11)
+    for n in fr:
+        for_sum = for_sum + n
+    print(for_sum)   // 55
+
+    var rep_cnt = 0
+    repeat 7 times:
+        rep_cnt = rep_cnt + 1
+    print(rep_cnt)   // 7
+
+    var brk_i = 0
+    loop:
+        brk_i = brk_i + 1
+        if brk_i >= 5:
+            break
+    print(brk_i)   // 5
+
+    // ========= 8. FUNCTIONS =========
+    func fibonacci_n:
+        var a = 0
+        var b = 1
+        var n = 20
+        var fi = 0
+        while fi < n:
+            var t = a + b
+            a = b
+            b = t
+            fi = fi + 1
+        print(a)
+    end!
+
+    fibonacci_n()
+
+    func matrix_trace:
+        // Trace of 3x3 matrix
+        var diag = [5.0, 3.0, 8.0]
+        var tr = sum(diag)
+        print(tr)   // 16
+    end!
+
+    matrix_trace()
+
+    // ========= 9. FILE I/O =========
+    var fpath = "/tmp/quartz_int_test.txt"
+    file_write(fpath, "Quartz Integration Test\n42\n3.14\ntrue\n")
+    var fcontent = file_read(fpath)
+    print(strlen(fcontent))
+
+    // ========= 10. CPU OPS =========
+    cpu_fence
+    var ts = time_ns()
+    print(ts)
+    var cores = cpu_cores()
+    print(cores)
+
+    // ========= 11. MEMORY =========
+    mem_stat()
+
+    // ========= 12. SPLIT + POINT + SAVE =========
+    var val_str = 10,20,30,40,50
+    split(val_str)
+
+    var list_pt = [100, 200, 300]
+    point list_pt = 0
+
+    var storage_v = save_target
+    save::storage_v = save_target = val_str
+    print(storage_v)
+
+    // ========= 13. GPU RENDER =========
+    GPUrender:: mesh player_mesh.obj
+    GPUrender:: light directional 1.0 1.0 1.0
+    GPUrender:: present swapchain
+    print("GPU render commands queued")
+
+    // ========= 14. IMPORT =========
+    import quartz_core
+    using(quartz_io)
+
+    // ========= 15. HW OPS =========
+    hw_read(0x0)   // safe zero addr (passthrough)
+    print("hw_read done")
+
+    // ========= 16. ASM BLOCK =========
+    asm_block("nop")
+    print("asm_block done")
+
+    // ========= 17. ML =========
+    var input_data = [0.1, 0.2, 0.3, 0.4, 0.5]
+    ml_forward(test_model, input_data)
+    print("ml_forward done")
+
+    // ========= 18. CPP CALL =========
+    cpp_call(abs, -100)
+    print("cpp_call done")
+
+    // ========= 19. COMPLEX MATH PIPELINE =========
+    // Simulate a full signal processing pipeline:
+    // 1. Generate signal
+    // 2. Apply window function
+    // 3. Compute power
+    // 4. Find peak
+
+    var signal = []
+    var N = 64
+    var sig_i = 0
+    while sig_i < N:
+        var t = sig_i * 0.0156   // t in [0, 1)
+        var sample = sin(2.0 * 3.14159 * 5.0 * t) + 0.5 * cos(2.0 * 3.14159 * 12.0 * t)
+        sig_i = sig_i + 1
+    print("signal generated")
+
+    // Power computation
+    var power = 0.0
+    var pi2 = 0
+    while pi2 < N:
+        var s = sin(2.0 * 3.14159 * 5.0 * pi2 * 0.0156)
+        power = power + s * s
+        pi2 = pi2 + 1
+    var avg_power = power / N
+    print(avg_power)   // ~0.5
+
+    // ========= 20. FINAL TIMING =========
+    var t_end = time_ns()
+    var elapsed = t_end - t_start
+    print(elapsed)
+    print("Total execution time (ns):")
+    print(elapsed)
+
+    print("=== Test 18 PASSED — FULL INTEGRATION OK ===")

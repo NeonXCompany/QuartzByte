@@ -1,0 +1,18 @@
+// Test 01: Hello World — basic print, variable, string
+// Tests: print, var, string literals, identifiers
+
+int main():
+    var nama = gerrard
+    print("hello world")
+    print(nama)
+    var angka = 42
+    print(angka)
+    var pi_val = 3.14159265358979
+    print(pi_val)
+    var aktif = true
+    print(aktif)
+    var tidak = false
+    print(tidak)
+    var kosong = Nan
+    print(kosong)
+    print("=== Test 01 PASSED ===")
