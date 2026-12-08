@@ -939,5 +939,7 @@ quartz run hello.qua
 
 [![GitHub stars](https://img.shields.io/github/stars/euissitiqodariah1188-dot/QuartzByte?style=social)](https://github.com/euissitiqodariah1188-dot/QuartzByte)
 [![GitHub forks](https://img.shields.io/github/forks/euissitiqodariah1188-dot/QuartzByte?style=social)](https://github.com/euissitiqodariah1188-dot/QuartzByte)
+[![GitHub release](https://img.shields.io/github/v/release/NeonXCompany/QuartzByte?style=for-the-badge&logo=github)](https://github.com/NeonXCompany/QuartzByte/releases/latest)
+[![GitHub Downloads](https://img.shields.io/github/downloads/NeonXCompany/QuartzByte/total?style=for-the-badge)](https://github.com/NeonXCompany/QuartzByte/releases)
 
 </div>
