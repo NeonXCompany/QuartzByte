@@ -25,8 +25,9 @@
 [![Memory](https://img.shields.io/badge/memory_leak-ZERO-00cc44?style=flat-square)](https://github.com/euissitiqodariah1188-dot/QuartzByte)
 ## 📦 Recommended Package
 
-* **[quartz_byte_v1_3_1_tailcall_v5.zip](https://github.com/NeonXCompany/QuartzByte/releases/latest/download/quartz_byte_v1_3_1_tailcall_v5.zip)** — Latest v1.3.1 release (Direct Download)
+* **[quartz_byte_v1_3_1_tailcall_v5.zip](https://github.com/user-attachments/files/36087526/quartz_byte_v1_3_1_tailcall_v5.zip)** — Latest v1.3.1 release with Tail-Call Optimization (`tailcall_v5`).
 * 
+
 <br>
 
 ```quartz
@@ -944,8 +945,6 @@ quartz run hello.qua
 [![GitHub forks](https://img.shields.io/github/forks/euissitiqodariah1188-dot/QuartzByte?style=social)](https://github.com/euissitiqodariah1188-dot/QuartzByte)
 [![GitHub release](https://img.shields.io/github/v/release/NeonXCompany/QuartzByte?style=for-the-badge&logo=github)](https://github.com/NeonXCompany/QuartzByte/releases/latest)
 [![GitHub Downloads](https://img.shields.io/github/downloads/NeonXCompany/QuartzByte/total?style=for-the-badge)](https://github.com/NeonXCompany/QuartzByte/releases)
-## 📦 Recommended Package
-
-* **[quartz_byte_v1_3_1_tailcall_v5.zip](https://github.com/NeonXCompany/QuartzByte/releases/latest/download/quartz_byte_v1_3_1_tailcall_v5.zip)** — Latest v1.3.1 release (Direct Download)
-* 
+> **📦 Recommended Package:** **[quartz_byte_v1_3_1_tailcall_v5.zip](https://github.com/user-attachments/files/36087526/quartz_byte_v1_3_1_tailcall_v5.zip)** *(Click to direct download)*
+> 
 </div>
