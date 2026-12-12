@@ -946,5 +946,7 @@ quartz run hello.qua
 [![GitHub release](https://img.shields.io/github/v/release/NeonXCompany/QuartzByte?style=for-the-badge&logo=github)](https://github.com/NeonXCompany/QuartzByte/releases/latest)
 [![GitHub Downloads](https://img.shields.io/github/downloads/NeonXCompany/QuartzByte/total?style=for-the-badge)](https://github.com/NeonXCompany/QuartzByte/releases)
 > **📦 Recommended Package:** **[quartz_byte_v1_3_1_tailcall_v5.zip](https://github.com/user-attachments/files/36087526/quartz_byte_v1_3_1_tailcall_v5.zip)** *(Click to direct download)*
-> 
+>
+> support us and star if you want
+> if you find a bug pls report it or fix it
 </div>
